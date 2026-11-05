@@ -3,6 +3,7 @@ layout: doctrine
 title: "The Sigil"
 nav_title: "Sigil"
 description: "The sigil of the Order, where each glyph sits on it, and the sigil of a work."
+sigil: "◀▼■⬢▶▲◆⬟"   # stand-in for the mock; Peter writes each part's real domains
 order: 4
 ---
 

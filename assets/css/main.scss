@@ -372,7 +372,7 @@ a {
   column-gap: 2rem;
 
   .doctrine-header { display: contents; }
-  .doctrine-header .part {
+  .doctrine-header .margin {
     grid-column: 1;
     grid-row: 1 / span 3;
     align-self: start;
@@ -447,7 +447,7 @@ a {
 
   .doctrine-page, .contents { display: block; }
   .doctrine-page .doctrine-header { display: grid; }
-  .doctrine-page .doctrine-header .part { position: static; padding-top: 0; grid-column: auto; grid-row: auto; }
+  .doctrine-page .doctrine-header .margin { position: static; padding-top: 0; grid-column: auto; grid-row: auto; }
   .doctrine-page .doctrine-header .titleblock { padding: 0; border: 0; grid-column: auto; grid-row: auto; }
   .contents > h2.bar { font-size: 3rem; margin-top: 2rem; }
 
@@ -464,3 +464,13 @@ a {
 // bars feeding in on scroll, stepped hover wipes, a stepped page change and the
 // sigil developing out of toner specks. Peter: "hokey and cheap", "too modern
 // web", "tacky".
+
+// Mock: the margin holds a sigil, the part's own, or the one for what is being read
+.doctrine-header .margin {
+  max-width: 20rem;
+  .margin-sigil svg { display: block; width: 100%; height: auto; }
+  .margin-cap { @include label; margin-top: 0.9rem; }
+}
+@media (max-width: $narrow) {
+  .doctrine-page .doctrine-header .margin { max-width: 9rem; }
+}

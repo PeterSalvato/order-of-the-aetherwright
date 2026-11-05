@@ -3,6 +3,7 @@ layout: doctrine
 title: "The Practice"
 nav_title: "Practice"
 description: "How the Order is practised: marking work, where to write a Codex, and keeping the record."
+sigil: "◆▼◀⬟"   # stand-in for the mock; Peter writes each part's real domains
 order: 5
 ---
 

@@ -3,6 +3,7 @@ layout: doctrine
 title: "The Codex"
 nav_title: "Codex"
 description: "How one line of glyphs records the phases of a work, and how to read it."
+sigil: "▲⬢▼◆"   # stand-in for the mock; Peter writes each part's real domains
 order: 3
 ---
 

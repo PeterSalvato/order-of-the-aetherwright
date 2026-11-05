@@ -3,6 +3,7 @@ layout: doctrine
 title: "The Glyphs"
 nav_title: "Glyphs"
 description: "The eight glyphs that name the domains of creative work, and the ninth that marks study. A closed set."
+sigil: "■▲⬢"   # stand-in for the mock; Peter writes each part's real domains
 order: 2
 ---
 

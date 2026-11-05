@@ -3,6 +3,7 @@ layout: doctrine
 title: "The Ætherwright Manifesto"
 nav_title: "Manifesto"
 description: "The founding articles of the Order of the Ætherwright."
+sigil: "▼◀▲"   # stand-in for the mock; Peter writes each part's real domains
 order: 1
 ---
 
