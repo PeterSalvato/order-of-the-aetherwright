@@ -7,7 +7,14 @@ layout: default
 {% for doc in ordered_doctrine %}{% if doc.url == page.url %}{% assign current = forloop.index0 %}{% endif %}{% endfor %}
 <article class="doctrine-page">
   <header class="doctrine-header">
-    <div class="part" aria-hidden="true">{{ romans[current] }}</div>
+    <aside class="margin" aria-label="Contents">
+      <img class="seal" src="{{ '/assets/sigils/sigil.full.cropped.png' | relative_url }}" alt="" width="72">
+      <ol>
+        {% for doc in ordered_doctrine %}
+        <li><a href="{{ doc.url | relative_url }}"{% if forloop.index0 == current %} aria-current="page"{% endif %}><span>{{ romans[forloop.index0] }}.</span>{{ doc.nav_title | default: doc.title }}</a></li>
+        {% endfor %}
+      </ol>
+    </aside>
     <div class="titleblock">
       <h1>{{ page.title }}</h1>
       {% if page.subtitle %}<p class="doctrine-subtitle">{{ page.subtitle }}</p>{% endif %}

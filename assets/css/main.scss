@@ -372,13 +372,33 @@ a {
   column-gap: 2rem;
 
   .doctrine-header { display: contents; }
-  .doctrine-header .part {
+  // The margin holds the tract's contents in view, under a small seal, the current part reversed.
+  // (A poster-size part numeral held here before; Peter found it weak, 5 Nov 2026.)
+  .doctrine-header .margin {
     grid-column: 1;
     grid-row: 1 / span 3;
     align-self: start;
     position: sticky;
     top: 1.5rem;
     padding-top: 3rem;
+    max-width: 15rem;
+
+    .seal { display: block; width: 72px; height: auto; margin-bottom: 1.5rem; filter: grayscale(100%) contrast(250%); mix-blend-mode: multiply; }
+    ol { list-style: none; border-top: 4px solid $ink; }
+    a {
+      display: grid;
+      grid-template-columns: 3.2ch 1fr;
+      gap: 0.5rem;
+      padding: 0.55rem 0.6rem;
+      border-bottom: 1px solid $ink;
+      text-decoration: none;
+      font-family: $display;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+    [aria-current] { background: $ink; color: $paper; }
   }
   .doctrine-header .titleblock {
     grid-column: 2;
@@ -447,7 +467,7 @@ a {
 
   .doctrine-page, .contents { display: block; }
   .doctrine-page .doctrine-header { display: grid; }
-  .doctrine-page .doctrine-header .part { position: static; padding-top: 0; grid-column: auto; grid-row: auto; }
+  .doctrine-page .doctrine-header .margin { display: none; }
   .doctrine-page .doctrine-header .titleblock { padding: 0; border: 0; grid-column: auto; grid-row: auto; }
   .contents > h2.bar { font-size: 3rem; margin-top: 2rem; }
 
