@@ -1,35 +1,19 @@
 ---
 layout: default
 ---
-{% assign romans = "I,II,III,IV,V,VI,VII,VIII,IX,X,XI,XII" | split: "," %}
-{% assign ordered_doctrine = site.doctrine | sort: "order" %}
-{% assign current = 0 %}
-{% for doc in ordered_doctrine %}{% if doc.url == page.url %}{% assign current = forloop.index0 %}{% endif %}{% endfor %}
-<article class="doctrine-page">
-  <header class="doctrine-header">
-    <div class="part" aria-hidden="true">{{ romans[current] }}</div>
-    <div class="titleblock">
-      <h1>{{ page.title }}</h1>
-      {% if page.subtitle %}<p class="doctrine-subtitle">{{ page.subtitle }}</p>{% endif %}
-    </div>
-  </header>
-  <div class="doctrine-content">
-    {{ content }}
-  </div>
-  <nav class="doctrine-nav-footer" aria-label="Previous and next part">
-    {% assign next_index = current | plus: 1 %}
-    {% if next_index < ordered_doctrine.size %}
-      {% assign next = ordered_doctrine[next_index] %}
-      <a href="{{ next.url | relative_url }}" class="next"><span>Next &middot; Part {{ romans[next_index] }}</span><b>{{ next.nav_title | default: next.title }} &rarr;</b></a>
-    {% else %}
-      <a href="{{ '/' | relative_url }}#contents" class="next"><span>End of the doctrine</span><b>Contents &rarr;</b></a>
-    {% endif %}
-    <div class="foot-links">
-      {% if current > 0 %}
-        {% assign prev_index = current | minus: 1 %}
-        <a href="{{ ordered_doctrine[prev_index].url | relative_url }}">&larr; Part {{ romans[prev_index] }}: {{ ordered_doctrine[prev_index].nav_title | default: ordered_doctrine[prev_index].title }}</a>
-      {% endif %}
-      <a href="{{ '/' | relative_url }}#contents">Contents</a>
-    </div>
-  </nav>
-</article>
+{% assign parts = site.doctrine | sort: "order" %}
+<nav class="run" aria-label="Parts">
+  <a href="{{ '/' | relative_url }}#contents">Contents</a>
+  <span class="marks">{% for doc in parts %}<a href="{{ doc.url | relative_url }}" aria-label="{{ doc.nav_title }}" title="{{ doc.nav_title }}"{% if doc.url == page.url %} aria-current="page"{% endif %}><i class="line">{{ doc.mark | escape }}</i></a>{% endfor %}</span>
+</nav>
+<main>
+  <h1>{{ page.nav_title }}</h1>
+  <article class="doctrine part-{{ page.nav_title | downcase }}">
+{{ content }}
+  </article>
+</main>
+{% assign next = nil %}{% for doc in parts %}{% if doc.order > page.order and next == nil %}{% assign next = doc %}{% endif %}{% endfor %}
+<nav class="next" aria-label="Next part">
+  {% if next %}<a href="{{ next.url | relative_url }}"><span>Next</span><span class="line" aria-hidden="true">{{ next.mark | escape }}</span><span class="t">{{ next.nav_title }}</span></a>
+  {% else %}<a href="{{ '/' | relative_url }}#contents"><span>Back to</span><span class="t">Contents</span></a>{% endif %}
+</nav>

@@ -4,9 +4,12 @@ title: "The Practice"
 nav_title: "Practice"
 description: "How the Order is practised: marking work, where to write a Codex, and keeping the record."
 order: 5
+mark: "|||"
+summary: "How to use it"
 ---
 
 The Order needs no equipment. A pencil is enough.
+{: .lead}
 
 ## Marking the work
 

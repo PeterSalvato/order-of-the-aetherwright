@@ -4,9 +4,17 @@ title: "The Sigil"
 nav_title: "Sigil"
 description: "The sigil of the Order, where each glyph sits on it, and the sigil of a work."
 order: 4
+mark: ">"
+summary: "The whole system drawn as one mark"
 ---
 
-The sigil is the whole system drawn as one mark. It is a seal: it marks a document, a tool or a work as belonging to the Order. It records nothing. Recording is the work of the Codex.
+The sigil is the whole system drawn as one mark.
+{: .lead}
+
+It is a seal: it marks a document, a tool or a work as belonging to the Order. It records nothing. Recording is the work of the Codex.
+
+![The sigil of the Order]({{ '/assets/art/sigil.png' | relative_url }})
+{: .fig}
 
 ## Construction
 

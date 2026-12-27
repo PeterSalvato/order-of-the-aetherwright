@@ -4,38 +4,8 @@
   {% include head.html %}
 </head>
 <body>
-  {% assign romans = "I,II,III,IV,V,VI,VII,VIII,IX,X,XI,XII" | split: "," %}
-  {% assign ordered_doctrine = site.doctrine | sort: "order" %}
-  {% assign last_index = ordered_doctrine.size | minus: 1 %}
-  <div class="stage">
-    <header class="runhead">
-      {% assign current = nil %}
-      {% for doc in ordered_doctrine %}{% if doc.url == page.url %}{% assign current = forloop.index0 %}{% endif %}{% endfor %}
-      {% if current == nil %}
-        <span>The Order of the Ætherwright</span>
-        <span class="mid">Doctrine in {{ ordered_doctrine.size }} parts</span>
-        <span class="copy">Copy No. 0417</span>
-      {% else %}
-        <a href="{{ '/' | relative_url }}#contents">&larr; Contents</a>
-        <span class="mid">Part {{ romans[current] }} of {{ romans[last_index] }}</span>
-        {% assign next_index = current | plus: 1 %}
-        {% if next_index < ordered_doctrine.size %}
-          {% assign next = ordered_doctrine[next_index] %}
-          <a href="{{ next.url | relative_url }}" class="nx">Next: {{ next.nav_title | default: next.title }} &rarr;</a>
-        {% else %}
-          <span class="copy">Copy No. 0417</span>
-        {% endif %}
-      {% endif %}
-    </header>
-    <main class="doc">
-      {{ content }}
-      {% include footer.html %}
-    </main>
-  </div>
-  <script>
-    // Each visitor holds a numbered copy, as a circulated tract would be.
-    var copy = document.querySelector('.copy');
-    if (copy) copy.textContent = 'Copy No. ' + String(Math.floor(Math.random() * 9000) + 1000);
-  </script>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="edge" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".22" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale=".9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+  {{ content }}
+  {% include footer.html %}
 </body>
 </html>

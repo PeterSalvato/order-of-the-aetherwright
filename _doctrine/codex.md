@@ -4,27 +4,30 @@ title: "The Codex"
 nav_title: "Codex"
 description: "One line of glyphs, kept during a work and read after it."
 order: 3
+mark: "∴"
+summary: "One line, kept during a work and read after it"
 ---
 
 A Codex is kept during the work and read after it.
+{: .lead}
 
 While the work is under way, the Codex asks one question at each sitting: what am I doing? The maker writes the phase the work is in and the domains it is in now. When the work is done, the same line shows how it was made.
 
-```
-#<□|∴◇||>⬠|||
-```
+<p class="inscribed"><span class="line">#&lt;□|∴◇||&gt;⬠|||</span></p>
 
 ## The three phases
 
 Every work passes through three phases, in order. The cycle begins again with the next work.
 
-1. **Deconstruction.** The input: research and intake, reading, gathering.
-2. **Iteration.** The working: sketching, designing, trying again.
-3. **Synthesis.** The output: finishing, production, post.
+<ol class="phases">
+<li><span class="line">&lt;</span><h3>Deconstruction</h3><p>The input: research and intake, reading, gathering.</p><span class="line" role="img" aria-label="Closed by one bar">|</span></li>
+<li><span class="line">∴</span><h3>Iteration</h3><p>The working: sketching, designing, trying again.</p><span class="line" role="img" aria-label="Closed by two bars">||</span></li>
+<li><span class="line">&gt;</span><h3>Synthesis</h3><p>The output: finishing, production, post.</p><span class="line" role="img" aria-label="Closed by three bars">|||</span></li>
+</ol>
 
 ## The marks
 
-Each mark has one meaning, and the same meaning on the sigil in [Part IV]({{ '/doctrine/sigil/' | relative_url }}).
+Each mark has one meaning, and the same meaning on [the sigil]({{ '/doctrine/sigil/' | relative_url }}).
 
 | Mark | Meaning |
 |------|---------|
@@ -32,7 +35,7 @@ Each mark has one meaning, and the same meaning on the sigil in [Part IV]({{ '/d
 | `<` | Opens Deconstruction, the intake |
 | `∴` | Opens Iteration, the working |
 | `>` | Opens Synthesis, the output |
-| `△ ▽ ◁ ▷ □ ◇ ⬠ ⬡` | The domains active in a phase, from [Part II]({{ '/doctrine/glyphs/' | relative_url }}), written after the mark that opens it |
+| `△ ▽ ◁ ▷ □ ◇ ⬠ ⬡` | The domains active in a phase, from [the glyphs]({{ '/doctrine/glyphs/' | relative_url }}), written after the mark that opens it |
 | <code>&#124;</code> | Closes Deconstruction |
 | <code>&#124;&#124;</code> | Closes Iteration |
 | <code>&#124;&#124;&#124;</code> | Closes Synthesis |
@@ -51,29 +54,12 @@ Each mark has one meaning, and the same meaning on the sigil in [Part IV]({{ '/d
 
 The line grows with the work. Nothing is written ahead of it, and nothing is rewritten after.
 
-Still in Iteration:
-
-```
-#<□|∴◇
-```
-
-Set down after Iteration:
-
-```
-#<□|∴◇||
-```
-
-Finished:
-
-```
-#<□|∴◇||>⬠|||
-```
-
-Finished, with no Deconstruction:
-
-```
-#<|∴□◇||>⬠|||
-```
+<dl class="grow">
+<dt>Still in Iteration</dt><dd><span class="line">#&lt;□|∴◇</span></dd>
+<dt>Set down after Iteration</dt><dd><span class="line">#&lt;□|∴◇||</span></dd>
+<dt>Finished</dt><dd><span class="line">#&lt;□|∴◇||&gt;⬠|||</span></dd>
+<dt>Finished, with no Deconstruction</dt><dd><span class="line">#&lt;|∴□◇||&gt;⬠|||</span></dd>
+</dl>
 
 ## Weight
 
@@ -89,6 +75,4 @@ Design runs through every phase of this work. Systems, Craft and Photography eac
 
 A Codex belongs to the work and carries no name. The work's title, page or file names it. Beside the work, the line is set after the word Codex:
 
-```
-Codex  #<□|∴◇||>⬠|||
-```
+<p class="set">Codex<span class="line">#&lt;□|∴◇||&gt;⬠|||</span></p>

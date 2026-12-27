@@ -1,0 +1,136 @@
+/* Order of the Ætherwright. Plain CSS, no Sass. Rules and reasons are in DESIGN.md.
+   Two values, ink and paper. One center axis. Titles, headings and marks print in toner; body copy is solid. */
+
+/* The Codex characters, cut from DejaVu Sans. 'AE Glyphs' takes the eight glyphs anywhere in the text;
+   'AE Codex' adds # < ∴ > | for Codex lines. A stand-in until Peter draws the Order's own face. */
+@font-face { font-family: 'AE Glyphs'; src: url('../fonts/ae-glyphs.woff2') format('woff2'); font-display: block; unicode-range: U+25A1, U+25B3, U+25B7, U+25BD, U+25C1, U+25C7, U+2B20, U+2B21; }
+@font-face { font-family: 'AE Codex'; src: url('../fonts/ae-glyphs.woff2') format('woff2'); font-display: block; unicode-range: U+23, U+3C, U+3E, U+7C, U+2234, U+25A1, U+25B3, U+25B7, U+25BD, U+25C1, U+25C7, U+2B20, U+2B21; }
+
+:root {
+  --ink: #0b0b0b; --paper: #fff; --measure: 60ch;
+  --text: 'AE Glyphs', 'Space Mono', 'Courier New', monospace;
+  --display: 'aptly', 'Arial Narrow', sans-serif;
+  --codex: 'AE Codex', 'Space Mono', monospace;
+  --rule: url('../art/rule.png') 50% 0 / 1000px 3px repeat-x;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { font: 15px/1.65 var(--text); color: var(--ink); max-width: 928px; margin: 0 auto; padding: 0 max(24px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(24px, env(safe-area-inset-left)); }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; touch-action: manipulation; }
+a:active { background: var(--ink); color: var(--paper); }
+@media (hover: hover) and (pointer: fine) { a:hover { background: var(--ink); color: var(--paper); } }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+ol, ul, dl { list-style: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* type */
+h1, h2, h3, .t, .lead { font-family: var(--display); font-weight: 700; line-height: 1.1; text-wrap: balance; }
+.line, pre code { font-family: var(--codex); line-height: 1; white-space: nowrap; }
+code { font-family: var(--codex); font-size: 1.1em; }
+
+/* toner: the scan shows through the black. The offsets keep neighbors from wearing in the same place */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  h1:not(.visually-hidden), h2, h3, .t, .lead, .line, pre code, td:first-child code {
+    color: transparent; background: url('../art/worn.png') var(--x, 0) var(--y, 0) / 520px, var(--ink);
+    -webkit-background-clip: text; background-clip: text; text-decoration-color: var(--ink);
+  }
+  .line, pre code, td:first-child code { -webkit-text-stroke: .035em transparent; }
+  h1, h2, h3, pre code { filter: url(#edge); }
+  :nth-child(5n+2) { --x: -90px; --y: -130px; } :nth-child(5n+3) { --x: -210px; --y: -40px; }
+  :nth-child(5n+4) { --x: -300px; --y: -220px; } :nth-child(5n+5) { --x: -30px; --y: -310px; }
+}
+h1:not(.visually-hidden), h3, .t, .lead { padding-bottom: .22em; margin-bottom: -.22em; } /* room for descenders */
+.line, pre code { padding-block: .12em; margin-block: -.12em; } /* room for the thickened strokes */
+
+/* cover */
+.cover { text-align: center; padding: 56px 0 64px; }
+.cover img { display: block; width: min(440px, 80vw); height: auto; margin: 0 auto 36px; }
+.cover p { text-wrap: balance; }
+.toc { max-width: 720px; margin: 0 auto 72px; padding-bottom: 3px; background: url('../art/rule.png') 50% 100% / 1000px 3px repeat-x; }
+.toc a { display: grid; grid-template-columns: 76px 210px 1fr; align-items: center; min-height: 84px; padding: 14px 0 12px; background: var(--rule); color: var(--ink); text-decoration: none; }
+.toc .line { --x: 0px; --y: 0px; font-size: 34px; } .toc .t { font-size: 36px; } .toc .d { font-size: 14px; line-height: 1.5; }
+
+/* running head: contents, and the five parts as marks */
+.run { display: flex; justify-content: space-between; align-items: center; padding: calc(20px + env(safe-area-inset-top)) 0 20px; font-size: 14px; }
+.run > a { padding: 10px 0; }
+.run .marks { display: flex; font-size: 22px; margin-right: -12px; }
+.run .marks a { min-width: 44px; height: 44px; display: grid; place-items: center; text-decoration: none; background: none; }
+.run .marks a i { --x: 0px; --y: 0px; font-style: normal; margin: 0; padding: 4px 3px 7px; border-bottom: 2px solid transparent; }
+.run .marks a[aria-current] i { border-color: var(--ink); }
+.toc a:active .t, .next a:active .t { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.run .marks a:active i { border-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .toc a:hover .t, .next a:hover .t { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .run .marks a:hover i { border-color: var(--ink); }
+}
+
+/* a part */
+h1 { font-size: clamp(76px, 22vw, 128px); line-height: .86; text-align: center; padding-top: 48px; }
+.doctrine { padding-bottom: 60px; }
+.doctrine > * { max-width: var(--measure); margin-inline: auto; }
+.doctrine > * + * { margin-top: 1em; }
+.doctrine > .lead { font-size: 26px; line-height: 1.15; text-align: center; margin-top: 36px; }
+.doctrine > h2 { position: relative; max-width: none; font-size: 38px; text-align: center; margin-top: 60px; padding: 52px 0 .22em; margin-bottom: 18px; }
+.doctrine > h2::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: var(--rule); }
+.doctrine li + li { margin-top: 12px; }
+.doctrine > ol { counter-reset: r; }
+.doctrine > ol li, .doctrine > ul li { padding-left: 56px; position: relative; }
+.doctrine > ol li { counter-increment: r; } .doctrine > ol li::before { content: counter(r); position: absolute; left: 0; }
+.doctrine > ul li { padding-left: 0; }
+.doctrine > blockquote { margin-top: 60px; padding-top: 44px; max-width: none; text-align: center; font-weight: 700; background: var(--rule); }
+.doctrine > .fig { text-align: center; margin-top: 44px; } .fig img { display: block; width: min(440px, 80vw); height: auto; margin: 0 auto; }
+
+/* the manifesto: articles down the center, one rule above the first */
+.part-manifesto p { text-align: center; text-wrap: balance; }
+.part-manifesto > h2 ~ h2 { margin-top: 0; } .part-manifesto > h2 ~ h2::before { content: none; }
+
+/* a Codex line on its own */
+.doctrine > .inscribed { max-width: none; text-align: center; padding: 64px 0 60px; margin: 56px 0 -60px; background: var(--rule); }
+.inscribed .line { font-size: clamp(38px, 10.6vw, 104px); }
+.doctrine > pre { max-width: none; text-align: center; margin-top: 30px; }
+pre code { display: inline-block; font-size: clamp(28px, 7.6vw, 50px); }
+.set { text-align: center; } .set .line { font-size: 30px; vertical-align: -.12em; margin-left: 10px; }
+
+/* the three phases; the eight glyphs */
+.doctrine > .phases, .doctrine > .glyphs { max-width: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 36px; text-align: center; margin-top: 30px; }
+.phases li { margin: 0 !important; padding: 0 !important; display: flex; flex-direction: column; align-items: center; } .phases li::before { content: none !important; }
+.phases .line { font-size: 74px; } .phases .line:last-child { font-size: 38px; margin-top: 14px; }
+.phases h3, .glyphs h3 { font-size: 30px; margin-top: 14px; } .phases p, .glyphs p { font-size: 14px; text-wrap: balance; } .phases p { flex: 1; }
+.doctrine > .glyphs { grid-template-columns: repeat(4, 1fr); gap: 52px 24px; margin-top: 56px; padding: 60px 0; background: url('../art/rule.png') 50% 100% / 1000px 3px repeat-x, var(--rule); }
+.glyphs li { margin: 0 !important; padding: 0 !important; } .glyphs .line { font-size: 104px; display: block; }
+.glyphs + p { margin-top: 48px !important; }
+
+/* the line as it grows */
+.grow { text-align: center; } .grow dt { font-size: 14px; margin-top: 30px; } .grow dd { font-size: clamp(30px, 8vw, 50px); padding-top: 6px; }
+
+/* tables: a mark or a place, and what it means */
+.doctrine > table { width: 100%; border-collapse: collapse; margin-top: 26px; }
+thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+td { padding: 10px 16px 10px 0; vertical-align: middle; } td:last-child { padding-right: 0; }
+td:first-child code { font-size: 30px; line-height: 1.15; display: inline-block; }
+td:first-child { width: 150px; } td + td code { font-size: 26px; line-height: 1; }
+
+/* next part, and the foot */
+.next { text-align: center; padding: 44px 0 72px; background: var(--rule); }
+.next a { display: inline-flex; gap: 16px; align-items: baseline; min-height: 44px; text-decoration: none; background: none; color: var(--ink); }
+.next .t { font-size: 44px; } .next .line { font-size: 36px; }
+.site-footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; padding: 28px 0 44px; font-size: 13px; background: var(--rule); }
+.site-footer a { display: inline-block; padding: 8px 0; }
+
+@media (max-width: 700px) {
+  body { font-size: 16px; padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
+  .cover { padding: 32px 0 44px; } .toc { margin-bottom: 56px; }
+  .toc a { grid-template-columns: 60px 1fr; } .toc .d { grid-column: 2; } .toc .line { font-size: 32px; } .toc .t { font-size: 34px; }
+  .run { padding: calc(8px + env(safe-area-inset-top)) 0 8px; } .run .marks { font-size: 20px; } .run .marks a { min-width: 40px; }
+  h1 { padding-top: 24px; } .doctrine > .lead { margin-top: 26px; }
+  .doctrine > h2 { font-size: 34px; padding-top: 40px; margin-top: 44px; } .doctrine > ol li { padding-left: 40px; }
+  .doctrine > .inscribed { padding: 40px 0 36px; margin: 36px 0 -44px; }
+  .doctrine > .phases { grid-template-columns: 1fr; gap: 36px; } .phases p { font-size: 16px; } .phases .line { font-size: 64px; }
+  .doctrine > .glyphs { grid-template-columns: 1fr 1fr; gap: 40px 14px; margin-top: 40px; padding: 40px 0; } .glyphs .line { font-size: 92px; }
+  td:first-child { width: 124px; } td { padding-right: 8px; }
+  .site-footer { gap: 4px 12px; }
+  .next { padding: 36px 0 56px; }
+}
+
+@media (forced-colors: active) { h1, h2, h3, .t, .lead, .line, pre code, td:first-child code { color: CanvasText !important; background: none !important; -webkit-text-stroke: 0 !important; } }
+@media print { h1, h2, h3, .t, .lead, .line, pre code, td:first-child code { color: #000 !important; background: none !important; -webkit-text-stroke: 0 !important; filter: none !important; } .run, .next { display: none; } }
