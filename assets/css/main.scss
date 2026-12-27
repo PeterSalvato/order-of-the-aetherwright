@@ -515,3 +515,9 @@ a {
 // bars feeding in on scroll, stepped hover wipes, a stepped page change and the
 // sigil developing out of toner specks. Peter: "hokey and cheap", "too modern
 // web", "tacky".
+
+// The numbered articles on the cover: numerals on the text's left edge, a line between articles
+.cover-text .articles { list-style: none; counter-reset: art; margin: 1.2em 0 1.5em; padding: 0; }
+.cover-text .articles li { counter-increment: art; display: grid; grid-template-columns: 2.4em 1fr; }
+.cover-text .articles li + li { margin-top: .6em; }
+.cover-text .articles li::before { content: counter(art) '.'; }

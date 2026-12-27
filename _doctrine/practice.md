@@ -10,7 +10,13 @@ The Order needs no equipment. A pencil is enough.
 
 ## Marking the work
 
-Keep the Codex as the work goes. At each sitting, ask what you are doing, and add the phase the work is in and the domains it is in now. Open each phase with its mark, and close it with its bars when the work leaves it. A finished Codex ends on the three bars that close Synthesis.
+The Codex is kept as the work goes.
+
+1. At each sitting, ask what you are doing.
+2. Open the phase the work is in with its mark.
+3. Write the glyph of each domain as it comes into use.
+4. When the work leaves the phase, close it with its bars.
+5. When the work is finished, close Synthesis with three bars and write nothing more.
 
 ## Where the Codex is written
 
